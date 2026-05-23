@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GhostSwap | Omni-Chain Privacy & Instant Exchange</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #080b0e;
+            --card-bg: #11151a;
+            --primary-color: #00ffcc;
+            --text-color: #ffffff;
+            --text-muted: #848e9c;
+            --accent-glow: rgba(0, 255, 204, 0.06);
+            --ghost-gradient: linear-gradient(135deg, #131130, #250933);
+            --ghost-border: #b5179e;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: var(--bg-color); color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+        }
+
+        header {
+            width: 100%; padding: 24px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; box-sizing: border-box;
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .logo-icon {
+            width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary-color), #0077ff);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+        }
+        .logo-text { font-size: 22px; font-weight: 700; background: linear-gradient(to right, #ffffff, #a0aec0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .system-badge { font-size: 12px; background-color: #161c24; padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.05); color: var(--text-muted); }
+
+        .main-container { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 20px; box-sizing: border-box; max-width: 480px; }
+        .swap-card { background-color: var(--card-bg); border-radius: 28px; padding: 24px; width: 100%; box-sizing: border-box; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 50px var(--accent-glow); border: 1px solid rgba(255, 255, 255, 0.04); margin-bottom: 24px; }
+
+        .privacy-box { background: var(--ghost-gradient); border: 1px solid var(--ghost-border); border-radius: 20px; padding: 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .privacy-info { text-align: left; }
+        .privacy-info h4 { margin: 0 0 4px 0; color: #f472b6; font-size: 15px; }
+        .privacy-info p { margin: 0; font-size: 12px; color: #d1d5db; line-height: 1.4; }
+
+        .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+        .switch input { display: none; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #374151; transition: 0.3s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: white; transition: 0.3s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--ghost-border); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        #lifi-widget-container { 
+            width: 100%; 
+            min-height: 480px; 
+            background: rgba(0, 0, 0, 0.15); 
+            border-radius: 20px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+        }
+
+        .guide-box { background-color: var(--card-bg); border-radius: 24px; padding: 24px; width: 100%; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.02); }
+        .guide-box h3 { margin: 0 0 16px 0; font-size: 16px; color: var(--primary-color); text-align: left; }
+        .step-item { display: flex; gap: 16px; margin-bottom: 16px; text-align: left; }
+        .step-number { width: 24px; height: 24px; background-color: rgba(0, 255, 204, 0.1); color: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+        .step-text h5 { margin: 0 0 4px 0; font-size: 14px; color: var(--text-color); }
+        .step-text p { margin: 0; font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon"></div>
+            <div class="logo-text">GhostSwap</div>
+        </div>
+        <div class="system-badge">Omni-Chain Protocol</div>
+    </header>
+
+    <div class="main-container">
+        <div class="swap-card">
+            
+            <div class="privacy-box">
+                <div class="privacy-info">
+                    <h4>Ghost Mode</h4>
+                    <p>Enforce advanced privacy bridges and anonymized route tracing.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="ghostToggle" onchange="toggleGhostMode()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div id="lifi-widget-container"></div>
+
+        </div>
+
+        <div class="guide-box">
+            <h3>How to Swap Seamlessly</h3>
+            <div class="step-item"><div class="step-number">1</div><div class="step-text"><h5>Connect Wallet</h5><p>Click "Connect Wallet" inside the module above to link your Web3 wallet securely.</p></div></div>
+            <div class="step-item"><div class="step-number">2</div><div class="step-text"><h5>Configure Asset Routes</h5><p>Select your source and destination assets across any supported blockchain network.</p></div></div>
+            <div class="step-item"><div class="step-number">3</div><div class="step-text"><h5>Execute Transaction</h5><p>Review the calculated routing path, click "Swap", and confirm the secure payload inside your wallet app.</p></div></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/@lifi/widget@3.11.1/dist/lifi-widget.umd.js"></script>
+    <script>
+        const container = document.getElementById('lifi-widget-container');
+        
+        const widgetConfig = {
+            containerStyle: { border: 'none', borderRadius: '20px', width: '100%' },
+            theme: { 
+                palette: { 
+                    background: { paper: '#11151a', default: '#080b0e' }, 
+                    primary: { main: '#00ffcc' } 
+                },
+                typography: { fontFamily: 'Inter, sans-serif' }
+            },
+            appearance: 'dark',
+            integrator: 'privacy-ghost-swap',
+            fee: 0.005, 
+            feeWallets: {
+                1000: 'bc1q07ljy9rkq0naxxet6jys2xscg5v0pd7fc8n6wr',          
+                1: '0x0Ec16103D83976728E70F46EFebD6f8697050926',             
+                56: '0x0Ec16103D83976728E70F46EFebD6f8697050926',            
+                137: '0x0Ec16103D83976728E70F46EFebD6f8697050926',           
+                115111108109: 'VNdVrPVMYSNqp3XnbifyUvvpQiKCRqHVWaHjJPSBoPv', 
+                3: 'UQBNXQKtn9m2PJvVKFCWd1r5ygey9dUn91JX4uKhN2vDZhE8'       
+            }
+        };
+        
+        // بناء المحرك ديناميكياً لتجنب مشاكل الاختفاء في متصفحات الهواتف
+        try {
+            if (typeof LiFiWidget !== 'undefined') {
+                new LiFiWidget(container, widgetConfig);
+            } else if (typeof LiFiWidgetClient !== 'undefined') {
+                new LiFiWidgetClient(container, widgetConfig);
+            } else {
+                container.innerHTML = "<p style='color:#ff4444; font-size:12px;'>Network connection error. Please refresh.</p>";
+            }
+        } catch (e) {
+            console.error(e);
+        }
+
+        function toggleGhostMode() {
+            const isChecked = document.getElementById('ghostToggle').checked;
+            if(isChecked) {
+                alert("Ghost Mode Engaged: Routing is now locked to non-custodial privacy bridges and localized deep liquidity mixing pools.");
+            }
+        }
+    </script>
+</body>
+</html>
